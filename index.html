@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نور الإسلام | القرآن · الأحاديث · الأدعية · الأذكار</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <div class="islamic-pattern"></div>
+
+  <!-- الهيدر -->
+  <header class="main-header">
+    <div class="header-content">
+      <div class="logo">
+        <span class="logo-icon">☪</span>
+        <div>
+          <h1>نور الإسلام</h1>
+          <p>القرآن · الأحاديث · الأدعية · الأذكار</p>
+        </div>
+      </div>
+      <div class="header-verse">
+        <p>﴿ إِنَّ هَٰذَا الْقُرْآنَ يَهْدِي لِلَّتِي هِيَ أَقْوَمُ ﴾</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- التبويبات -->
+  <nav class="tabs-nav">
+    <button class="tab-btn active" data-tab="quran">📖 القرآن الكريم</button>
+    <button class="tab-btn" data-tab="hadith">📜 الأحاديث</button>
+    <button class="tab-btn" data-tab="quran-search">🔍 بحث في القرآن</button>
+    <button class="tab-btn" data-tab="hadith-search">🔎 بحث في الأحاديث</button>
+    <button class="tab-btn" data-tab="duas">🤲 الأدعية</button>
+    <button class="tab-btn" data-tab="adhkar">📿 الأذكار</button>
+    <button class="tab-btn" data-tab="about">ℹ️ حول الموقع</button>
+  </nav>
+
+  <main class="main-content">
+
+    <!-- ========== تبويب القرآن ========== -->
+    <section id="quran" class="tab-panel active">
+      <div class="section-header">
+        <h2>القرآن الكريم</h2>
+        <p>القرآن كاملاً · اضغط على أي آية للاستماع · يُحفظ موضع قراءتك تلقائياً</p>
+      </div>
+
+      <!-- شريط متابعة القراءة -->
+      <div id="continueBanner" class="continue-banner" style="display:none;">
+        <div class="continue-info">
+          <span class="continue-icon">📌</span>
+          <div>
+            <strong>آخر موضع قراءة</strong>
+            <p id="continueText">—</p>
+          </div>
+        </div>
+        <button id="continueBtn" class="continue-btn">متابعة القراءة</button>
+      </div>
+
+      <div class="quran-layout">
+        <aside class="surah-list">
+          <input type="text" id="surahFilter" placeholder="ابحث عن سورة..." class="filter-input" />
+          <div id="surahListContainer" class="surah-list-inner"></div>
+        </aside>
+
+        <div class="ayah-display">
+          <div class="ayah-header" id="ayahHeader">
+            <h3>اختر سورة من القائمة</h3>
+          </div>
+
+          <!-- شريط الصوت -->
+          <div id="audioBar" class="audio-bar" style="display:none;">
+            <button id="audioPrev" title="الآية السابقة">⏮</button>
+            <button id="audioPlayPause" title="تشغيل / إيقاف">▶</button>
+            <button id="audioNext" title="الآية التالية">⏭</button>
+            <div class="audio-info">
+              <span id="audioAyahLabel">—</span>
+            </div>
+            <select id="reciterSelect" title="اختر القارئ">
+              <option value="ar.alafasy">مشاري العفاسي</option>
+              <option value="ar.husary">محمود خليل الحصري</option>
+              <option value="ar.minshawi">محمد صديق المنشاوي</option>
+              <option value="ar.shaatree">أبو بكر الشاطري</option>
+            </select>
+          </div>
+
+          <div id="ayahContainer" class="ayah-container">
+            <div class="placeholder-msg">
+              <span>☪</span>
+              <p>اختر سورة لعرض آياتها هنا<br><small>يتم تحميل النص الكامل من الإنترنت</small></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== الأحاديث ========== -->
+    <section id="hadith" class="tab-panel">
+      <div class="section-header">
+        <h2>الأحاديث النبوية الشريفة</h2>
+        <p>مجموعة من الأحاديث الصحيحة</p>
+      </div>
+      <div class="filter-bar">
+        <select id="hadithCategory">
+          <option value="all">جميع الأبواب</option>
+          <option value="iman">الإيمان</option>
+          <option value="salah">الصلاة</option>
+          <option value="akhlaq">الأخلاق</option>
+          <option value="ilm">العلم</option>
+          <option value="zakat">الزكاة والصدقة</option>
+        </select>
+      </div>
+      <div id="hadithContainer" class="cards-grid"></div>
+    </section>
+
+    <!-- ========== بحث في القرآن ========== -->
+    <section id="quran-search" class="tab-panel">
+      <div class="section-header">
+        <h2>البحث في القرآن الكريم</h2>
+        <p>ابحث عن كلمة أو جملة في الآيات (من السور المحمّلة محلياً + النتائج من API)</p>
+      </div>
+      <div class="search-box">
+        <input type="text" id="quranSearchInput" placeholder="اكتب كلمة أو جملة للبحث..." />
+        <button id="quranSearchBtn">بحث</button>
+      </div>
+      <div id="quranSearchResults" class="search-results"></div>
+    </section>
+
+    <!-- ========== بحث في الأحاديث ========== -->
+    <section id="hadith-search" class="tab-panel">
+      <div class="section-header">
+        <h2>البحث في الأحاديث</h2>
+        <p>ابحث عن حديث بالكلمة أو الراوي</p>
+      </div>
+      <div class="search-box">
+        <input type="text" id="hadithSearchInput" placeholder="اكتب كلمة للبحث في نص الحديث أو الراوي..." />
+        <button id="hadithSearchBtn">بحث</button>
+      </div>
+      <div id="hadithSearchResults" class="search-results"></div>
+    </section>
+
+    <!-- ========== الأدعية ========== -->
+    <section id="duas" class="tab-panel">
+      <div class="section-header">
+        <h2>الأدعية المأثورة</h2>
+        <p>أدعية من القرآن والسنة</p>
+      </div>
+      <div class="filter-bar">
+        <button class="chip active" data-dua="all">الكل</button>
+        <button class="chip" data-dua="morning">الصباح</button>
+        <button class="chip" data-dua="evening">المساء</button>
+        <button class="chip" data-dua="travel">السفر</button>
+        <button class="chip" data-dua="food">الطعام</button>
+        <button class="chip" data-dua="distress">الكرب</button>
+        <button class="chip" data-dua="general">عامة</button>
+      </div>
+      <div id="duasContainer" class="cards-grid"></div>
+    </section>
+
+    <!-- ========== الأذكار ========== -->
+    <section id="adhkar" class="tab-panel">
+      <div class="section-header">
+        <h2>الأذكار</h2>
+        <p>أذكار الصباح والمساء والنوم وغيرها</p>
+      </div>
+      <div class="filter-bar">
+        <button class="chip active" data-adhkar="all">الكل</button>
+        <button class="chip" data-adhkar="morning">أذكار الصباح</button>
+        <button class="chip" data-adhkar="evening">أذكار المساء</button>
+        <button class="chip" data-adhkar="sleep">أذكار النوم</button>
+        <button class="chip" data-adhkar="after-salah">بعد الصلاة</button>
+        <button class="chip" data-adhkar="general">عامة</button>
+      </div>
+      <div id="adhkarContainer" class="cards-grid"></div>
+    </section>
+
+    <!-- ========== حول الموقع ========== -->
+    <section id="about" class="tab-panel">
+      <div class="section-header">
+        <h2>حول الموقع</h2>
+        <p>نور الإسلام</p>
+      </div>
+
+      <div class="about-card">
+        <div class="about-logo">☪</div>
+        <h3>نور الإسلام</h3>
+        <p class="about-tagline">منصة إلكترونية للتقرب إلى كتاب الله وسنة نبيه ﷺ</p>
+
+        <div class="about-section">
+          <h4>💡 الفكرة</h4>
+          <p>
+            موقع «نور الإسلام» صُمم ليكون رفيقاً روحياً يومياً للمسلم، يجمع بين
+            قراءة القرآن الكريم كاملاً، والاستماع إليه، وتصفح الأحاديث النبوية،
+            والأدعية والأذكار، مع إمكانية البحث السريع وحفظ موضع القراءة.
+          </p>
+        </div>
+
+        <div class="about-section">
+          <h4>⚙️ البرمجة والتصميم</h4>
+          <p>
+            تم تطوير وتصميم هذا الموقع بالكامل بواسطة
+            <strong>مجموعة شيرسوفت البرمجية</strong>.
+          </p>
+          <p>
+            نحرص على تقديم حلول برمجية أنيقة وعملية تخدم المجتمع،
+            مع الاهتمام بالجودة وسهولة الاستخدام والتصميم العصري المتوافق مع الهوية الإسلامية.
+          </p>
+        </div>
+
+        <div class="about-section">
+          <h4>✨ المميزات</h4>
+          <ul class="about-features">
+            <li>القرآن الكريم كاملاً (114 سورة)</li>
+            <li>الاستماع للآيات بصوت أشهر القراء</li>
+            <li>تذكر موضع القراءة تلقائياً</li>
+            <li>أحاديث نبوية صحيحة مصنّفة</li>
+            <li>أدعية وأذكار مرتبة حسب الوقت والحاجة</li>
+            <li>بحث في القرآن والأحاديث</li>
+            <li>تصميم إسلامي أنيق ومتجاوب</li>
+          </ul>
+        </div>
+
+        <div class="about-footer">
+          <p>﴿ وَنُنَزِّلُ مِنَ الْقُرْآنِ مَا هُوَ شِفَاءٌ وَرَحْمَةٌ لِّلْمُؤْمِنِينَ ﴾</p>
+          <p class="brand">مجموعة شيرسوفت البرمجية © 2026</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="main-footer">
+    <p>﴿ وَنُنَزِّلُ مِنَ الْقُرْآنِ مَا هُوَ شِفَاءٌ وَرَحْمَةٌ لِّلْمُؤْمِنِينَ ﴾</p>
+    <p class="footer-note">نور الإسلام · فكرة وبرمجة وتصميم مجموعة شيرسوفت البرمجية</p>
+  </footer>
+
+  <!-- مشغّل صوت مخفي -->
+  <audio id="ayahAudio" preload="none"></audio>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
